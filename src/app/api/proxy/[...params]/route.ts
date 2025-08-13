@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from 'next/server';
 // Consul service discovery function
 async function getServiceFromConsul(serviceName: string) {
   try {
-    const response = await axios.get(`http://localhost:8500/v1/catalog/service/${serviceName}`);
+    const response = await axios.get(`http://consul-server:8500/v1/catalog/service/${serviceName}`);
     const services = response.data;
     
     if (services.length > 0) {
@@ -15,16 +15,16 @@ async function getServiceFromConsul(serviceName: string) {
       let targetUrl;
       
       // Map service addresses to their exposed ports on localhost
-      if (serviceAddress === 'tech-app') {
-        targetUrl = 'http://localhost:4002'; // tech-app exposed on port 4002
-      } else if (serviceAddress === 'acc-app') {
-        targetUrl = 'http://localhost:4001'; // acc-app exposed on port 4001
-      } else {
+      //if (serviceAddress === 'tech-app') {
+      //  targetUrl = 'http://localhost:4002'; // tech-app exposed on port 4002
+     // } else if (serviceAddress === 'acc-app') {
+     //   targetUrl = 'http://localhost:4001'; // acc-app exposed on port 4001
+     // } else {
         // Fallback to the original logic for other services
         const host = service.ServiceAddress || service.Address;
         const port = service.ServicePort;
         targetUrl = `http://${host}:${port}`;
-      }
+     // }
       
       console.log(`Service ${serviceName} resolved to: ${targetUrl}`);
       console.log(`Service details:`, { 
